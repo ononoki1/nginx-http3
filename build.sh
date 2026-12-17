@@ -12,8 +12,15 @@ apt source nginx
 cd nginx-*
 mkdir -p debian/modules
 cd debian/modules
+module_dir=$(pwd)
 LATEST_V4=$(git ls-remote --tags --refs https://github.com/openssl/openssl 'refs/tags/openssl-4.*' | awk -F/ '{print $3}' | grep -E '^openssl-4\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
 git clone --depth 1 --branch "$LATEST_V4" https://github.com/openssl/openssl
+git clone --depth 1 --branch stable https://github.com/zlib-ng/zlib-ng
+mkdir -p zlib-ng-install
+cd zlib-ng
+CFLAGS="-fPIC -O3" ./configure --zlib-compat --static --prefix=$module_dir/zlib-ng-install
+make -j$(nproc)
+make install
 git clone --depth 1 --recursive https://github.com/google/ngx_brotli
 git clone --depth 1 https://github.com/tokers/zstd-nginx-module
 mkdir -p ngx_brotli/deps/brotli/out
@@ -25,12 +32,12 @@ git clone --depth 1 https://github.com/leev/ngx_http_geoip2_module
 git clone --depth 1 https://github.com/openresty/headers-more-nginx-module
 echo Build nginx.
 cd ..
-sed -i 's|export DEB_CFLAGS_MAINT_APPEND=.*|export DEB_CFLAGS_MAINT_APPEND=|g' rules
-sed -i 's|export DEB_LDFLAGS_MAINT_APPEND=.*|export DEB_LDFLAGS_MAINT_APPEND=|g' rules
-sed -i 's|CFLAGS=""|CFLAGS="-Wno-error"|g' rules
-sed -i 's|--user=nginx --group=nginx|--user=www-data --group=www-data --with-openssl=$(CURDIR)/debian/modules/openssl --with-openssl-opt=no-tests --add-module=$(CURDIR)/debian/modules/ngx_brotli --add-module=$(CURDIR)/debian/modules/zstd-nginx-module --add-module=$(CURDIR)/debian/modules/ngx_http_geoip2_module --add-module=$(CURDIR)/debian/modules/headers-more-nginx-module|g' rules
+sed -i "s|^export DEB_CFLAGS_MAINT_APPEND=.*|& -march=x86-64-v3 -O3|" rules
+sed -i "s|--with-cc-opt=\"\$(CFLAGS)\"|--with-cc-opt=\"-I$module_dir/zlib-ng-install/include \$(CFLAGS)\"|g" rules
+sed -i "s|--with-ld-opt=\"\$(LDFLAGS)\"|--with-ld-opt=\"-L$module_dir/zlib-ng-install/lib \$(LDFLAGS)\"|g" rules
+sed -i 's|--user=nginx --group=nginx|--user=www-data --group=www-data --with-openssl=$(CURDIR)/debian/modules/openssl --with-openssl-opt="enable-ec_nistp_64_gcc_128 enable-ktls no-tests -fPIC -march=x86-64-v3 -O3" --add-module=$(CURDIR)/debian/modules/ngx_brotli --add-module=$(CURDIR)/debian/modules/zstd-nginx-module --add-module=$(CURDIR)/debian/modules/ngx_http_geoip2_module --add-module=$(CURDIR)/debian/modules/headers-more-nginx-module|g' rules
 cd ..
-dpkg-buildpackage -b
+DEB_BUILD_OPTIONS="parallel=$(nproc)" dpkg-buildpackage -b
 cd ..
 cp nginx_*.deb nginx.deb
 hash=$(sha256sum nginx.deb | awk '{print $1}')

@@ -2,7 +2,7 @@ set -e
 cd /github/home
 echo Install dependencies.
 apt update
-apt install -y cmake git libmaxminddb-dev wget
+apt install -y cmake git libmaxminddb-dev libzstd-dev wget
 wget -qO /etc/apt/trusted.gpg.d/nginx_signing.asc https://nginx.org/keys/nginx_signing.key
 echo deb-src https://nginx.org/packages/mainline/debian trixie nginx >> /etc/apt/sources.list
 echo -e 'Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 900' > /etc/apt/preferences.d/99nginx

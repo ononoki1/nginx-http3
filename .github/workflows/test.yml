@@ -3,7 +3,7 @@ on:
   push:
     branches-ignore: [main]
     paths:
-      - .github
+      - ".github/workflows/*.yml"
       - "**.sh"
       - Dockerfile
   workflow_dispatch:

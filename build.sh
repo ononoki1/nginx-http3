@@ -12,11 +12,7 @@ apt source nginx
 cd nginx-*
 mkdir -p debian/modules
 cd debian/modules
-LATEST_V4=$(git ls-remote --tags --refs https://github.com/openssl/openssl.git 'refs/tags/openssl-4.*' \
-  | awk -F/ '{print $3}' \
-  | grep -E '^openssl-4\.[0-9]+\.[0-9]+$' \
-  | sort -V \
-  | tail -n 1)
+LATEST_V4=$(git ls-remote --tags --refs https://github.com/openssl/openssl 'refs/tags/openssl-4.*' | awk -F/ '{print $3}' | grep -E '^openssl-4\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
 git clone --depth 1 --branch "$LATEST_V4" https://github.com/openssl/openssl
 git clone --depth 1 --recursive https://github.com/google/ngx_brotli
 git clone --depth 1 https://github.com/tokers/zstd-nginx-module
@@ -29,6 +25,7 @@ git clone --depth 1 https://github.com/leev/ngx_http_geoip2_module
 git clone --depth 1 https://github.com/openresty/headers-more-nginx-module
 echo Build nginx.
 cd ..
+sed -i 's|CFLAGS=""|CFLAGS="-Wno-error"|g' rules
 sed -i 's|--user=nginx --group=nginx|--user=www-data --group=www-data --with-pcre-jit --with-openssl=$(CURDIR)/debian/modules/openssl --with-openssl-opt=no-tests --add-module=$(CURDIR)/debian/modules/ngx_brotli --add-module=$(CURDIR)/debian/modules/zstd-nginx-module --add-module=$(CURDIR)/debian/modules/ngx_http_geoip2_module --add-module=$(CURDIR)/debian/modules/headers-more-nginx-module|g' rules
 cd ..
 dpkg-buildpackage -b

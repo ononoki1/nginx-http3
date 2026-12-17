@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - .github
+      - ".github/workflows/*.yml"
       - "**.sh"
       - Dockerfile
   workflow_dispatch:

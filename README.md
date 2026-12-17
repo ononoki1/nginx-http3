@@ -10,9 +10,8 @@ According to [Debian Wiki](https://wiki.debian.org/DebianReleases), Debian bookw
 - Built with latest [OpenSSL](https://github.com/openssl/openssl) for native HTTP/3 & PQC support
 - Brotli support, powered by [ngx_brotli](https://github.com/google/ngx_brotli)
 - Zstandard support, powered by [zstd-nginx-module](https://github.com/tokers/zstd-nginx-module)
-- GeoIP2 support, powered by [ngx_http_geoip2_module](https://github.com/leev/ngx_http_geoip2_module)
-- Headers More support, powered by [ngx_headers_more](https://github.com/openresty/headers-more-nginx-module)
-- Built with PCRE JIT enabled to improve performance
+- MaxMind GeoIP2 support, powered by [ngx_http_geoip2_module](https://github.com/leev/ngx_http_geoip2_module)
+- More flexible header control, powered by [ngx_headers_more](https://github.com/openresty/headers-more-nginx-module)
 
 ## Usage
 

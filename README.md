@@ -7,7 +7,7 @@ According to [Debian Wiki](https://wiki.debian.org/DebianReleases), Debian bookw
 ## Features
 
 - Based on latest [NGINX](https://github.com/nginx/nginx) mainline version
-- Built with latest [OpenSSL](https://github.com/openssl/openssl)
+- Built with latest [OpenSSL](https://github.com/openssl/openssl), with native support for HTTP/3
 - Brotli support, powered by [ngx_brotli](https://github.com/google/ngx_brotli)
 - Zstandard support, powered by [zstd-nginx-module](https://github.com/tokers/zstd-nginx-module)
 - GeoIP2 support, powered by [ngx_http_geoip2_module](https://github.com/leev/ngx_http_geoip2_module)

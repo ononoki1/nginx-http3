@@ -25,8 +25,10 @@ git clone --depth 1 https://github.com/leev/ngx_http_geoip2_module
 git clone --depth 1 https://github.com/openresty/headers-more-nginx-module
 echo Build nginx.
 cd ..
+sed -i 's|export DEB_CFLAGS_MAINT_APPEND=.*|export DEB_CFLAGS_MAINT_APPEND=|g' rules
+sed -i 's|export DEB_LDFLAGS_MAINT_APPEND=.*|export DEB_LDFLAGS_MAINT_APPEND=|g' rules
 sed -i 's|CFLAGS=""|CFLAGS="-Wno-error"|g' rules
-sed -i 's|--user=nginx --group=nginx|--user=www-data --group=www-data --with-pcre-jit --with-openssl=$(CURDIR)/debian/modules/openssl --with-openssl-opt=no-tests --add-module=$(CURDIR)/debian/modules/ngx_brotli --add-module=$(CURDIR)/debian/modules/zstd-nginx-module --add-module=$(CURDIR)/debian/modules/ngx_http_geoip2_module --add-module=$(CURDIR)/debian/modules/headers-more-nginx-module|g' rules
+sed -i 's|--user=nginx --group=nginx|--user=www-data --group=www-data --with-openssl=$(CURDIR)/debian/modules/openssl --with-openssl-opt=no-tests --add-module=$(CURDIR)/debian/modules/ngx_brotli --add-module=$(CURDIR)/debian/modules/zstd-nginx-module --add-module=$(CURDIR)/debian/modules/ngx_http_geoip2_module --add-module=$(CURDIR)/debian/modules/headers-more-nginx-module|g' rules
 cd ..
 dpkg-buildpackage -b
 cd ..

@@ -124,7 +124,6 @@ http {
     add_header Alt-Svc 'h3=":443"; ma=2592000' always;
     location ~ \.php$ {
       include fastcgi_params;
-      fastcgi_param HTTP_PROXY '';
       fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
       fastcgi_pass php;
       try_files $fastcgi_script_name =404;

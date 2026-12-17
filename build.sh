@@ -1,6 +1,4 @@
-set -e
 cd /github/home
-echo Install dependencies.
 apt update
 apt install -y cmake git libmaxminddb-dev libzstd-dev wget
 wget -qO /etc/apt/trusted.gpg.d/nginx_signing.asc https://nginx.org/keys/nginx_signing.key
@@ -31,7 +29,6 @@ cmake --build . --config Release --target brotlienc
 cd ../../../..
 git clone --depth 1 https://github.com/leev/ngx_http_geoip2_module
 git clone --depth 1 https://github.com/openresty/headers-more-nginx-module
-echo Build nginx.
 cd ..
 sed -i "s|^export DEB_CFLAGS_MAINT_APPEND=.*|& -march=x86-64-v3 -O3 -Wno-error|" rules
 sed -i 's|^export DEB_LDFLAGS_MAINT_APPEND=.*|export DEB_LDFLAGS_MAINT_APPEND=-Wl,--as-needed|' rules
@@ -41,7 +38,7 @@ sed -i 's|--user=nginx --group=nginx|--user=www-data --group=www-data --with-ope
 cd ..
 DEB_BUILD_OPTIONS="parallel=$(nproc)" dpkg-buildpackage -b
 cd ..
-cp nginx_*.deb nginx.deb
+cp -fr nginx_*.deb nginx.deb
 hash=$(sha256sum nginx.deb | awk '{print $1}')
 patch=$(cat /github/workspace/patch)
 minor=$(cat /github/workspace/minor)
@@ -56,8 +53,5 @@ if [[ $hash != $(cat /github/workspace/hash) ]]; then
   fi
   echo $patch > /github/workspace/patch
   change=1
-  echo This is a new version.
-else
-  echo This is an old version.
 fi
 echo -e "hash=$hash\npatch=$patch\nminor=$minor\nchange=$change" >> $GITHUB_ENV

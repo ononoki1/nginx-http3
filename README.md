@@ -15,12 +15,13 @@ According to [Debian Wiki](https://wiki.debian.org/DebianReleases), Debian bookw
 
 ## Features
 
-- Based on latest [NGINX](https://hg.nginx.org/nginx) mainline version
-- HTTP/3 and QUIC support, powered by [quictls](https://github.com/quictls/openssl)
+- Based on latest [NGINX](https://github.com/nginx/nginx) mainline version
+- Built with latest [OpenSSL](https://github.com/openssl/openssl)
 - Brotli support, powered by [ngx_brotli](https://github.com/google/ngx_brotli)
+- Zstandard support, powered by [zstd-nginx-module](https://github.com/tokers/zstd-nginx-module)
 - GeoIP2 support, powered by [ngx_http_geoip2_module](https://github.com/leev/ngx_http_geoip2_module)
 - Headers More support, powered by [ngx_headers_more](https://github.com/openresty/headers-more-nginx-module)
-- Remove mountains of useless modules to improve performance
+- Built with PCRE JIT enabled to improve performance
 
 ## Usage
 
@@ -31,50 +32,16 @@ wget https://github.com/ononoki1/nginx-http3/releases/latest/download/nginx.deb
 sudo apt install ./nginx.deb
 ```
 
-## Removed modules
-
-- All modules that are not built by default, except `http_ssl_module`, `http_v2_module` and `http_v3_module`
-- `http_access_module`
-- `http_autoindex_module`
-- `http_browser_module`
-- `http_charset_module`
-- `http_empty_gif_module`
-- `http_limit_conn_module`
-- `http_memcached_module`
-- `http_mirror_module`
-- `http_referer_module`
-- `http_split_clients_module`
-- `http_scgi_module`
-- `http_ssi_module`
-- `http_upstream_hash_module`
-- `http_upstream_ip_hash_module`
-- `http_upstream_keepalive_module`
-- `http_upstream_least_conn_module`
-- `http_upstream_random_module`
-- `http_upstream_zone_module`
-
-## Add modules back
-
-Fork this repo, enable GitHub Actions, edit `build.sh` and find the modules you want. Then remove related parameters and wait for GitHub Actions to run. After it finishes, you can download from releases.
-
-For example, if you want to add `http_scgi_module` back, you need to remove `--http-scgi-temp-path=/var/cache/nginx/scgi_temp` and `--without-http_scgi_module` in `build.sh`.
-
-## Use in another distribution
-
-Fork this repo, enable GitHub Actions, edit `Dockerfile` and `build.sh`, and change `trixie` to the one you like. Then wait for GitHub Actions to run. After it finishes, you can download from releases.
-
-For example, if you want to use in Debian bookworm, you need to change `trixie` to `bookworm`.
-
-Note: if you are using newer version of Debian (e.g. Debian testing or unstable), you can directly use this repo's pre-built releases because Debian is backward compatible.
-
 ## Recommended NGINX config
 
 ```nginx
+pcre_jit on;
 http {
   brotli on;
   brotli_comp_level 6;
   gzip on;
   gzip_comp_level 6;
+  gzip_vary on;
   http2 on;
   http3 on;
   ssl_certificate /path/to/cert_plus_intermediate;

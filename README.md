@@ -27,7 +27,7 @@ sudo apt install ./nginx.deb
 ```nginx
 error_log /var/log/nginx/error.log notice;
 pcre_jit on;
-pid /var/run/nginx.pid;
+pid /run/nginx.pid;
 quic_bpf on;
 user www-data;
 worker_processes auto;

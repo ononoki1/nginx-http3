@@ -2,7 +2,7 @@
 
 ## Distribution switch notice
 
-According to [Debian Wiki](https://wiki.debian.org/DebianReleases), Debian bookworm has reach its end-of-life date in June 2026. Therefore, since version v9.0.0, the project will switch to Debian trixie as the packaging environment.
+According to [Debian Wiki](https://wiki.debian.org/DebianReleases), Debian bookworm has reached its end-of-life date in July 2026. Therefore, since version v9.0.0, the project will switch to Debian trixie as the packaging environment.
 
 ## Features
 

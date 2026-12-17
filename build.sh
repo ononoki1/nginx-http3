@@ -21,6 +21,7 @@ cd zlib-ng
 CFLAGS="-fPIC -O3" ./configure --zlib-compat --static --prefix=$module_dir/zlib-ng-install
 make -j$(nproc)
 make install
+cd ..
 git clone --depth 1 --recursive https://github.com/google/ngx_brotli
 git clone --depth 1 https://github.com/tokers/zstd-nginx-module
 mkdir -p ngx_brotli/deps/brotli/out

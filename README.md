@@ -4,15 +4,6 @@
 
 According to [Debian Wiki](https://wiki.debian.org/DebianReleases), Debian bookworm has reach its end-of-life date in June 2026. Therefore, since version v9.0.0, the project will switch to Debian trixie as the packaging environment.
 
-## Table of Contents
-
-- [Features](#features)
-- [Usage](#usage)
-- [Removed modules](#removed-modules)
-- [Add modules back](#add-modules-back)
-- [Use in another distribution](#use-in-another-distribution)
-- [Recommended NGINX config](#recommended-nginx-config)
-
 ## Features
 
 - Based on latest [NGINX](https://github.com/nginx/nginx) mainline version
@@ -51,6 +42,8 @@ http {
   ssl_session_cache shared:TLS:10m;
   ssl_session_timeout 1d;
   ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+  zstd on;
+  zstd_comp_level 6;
   server {
     listen 80 reuseport;
     listen [::]:80 reuseport; # delete if ipv6 is unavailable

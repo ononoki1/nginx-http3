@@ -53,6 +53,7 @@ http {
   sendfile on;
   server_tokens off;
   ssl_certificate /path/to/fullchain;
+  ssl_certificate_compression on;
   ssl_certificate_key /path/to/key;
   ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305; # change ECDSA to RSA if you use RSA certificate
   ssl_protocols TLSv1.2 TLSv1.3;

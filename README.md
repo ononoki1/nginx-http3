@@ -36,13 +36,13 @@ events {
 }
 http {
   brotli on;
-  brotli_comp_level 6;
+  brotli_comp_level 4;
   brotli_types text/plain text/css text/javascript text/markdown text/csv text/tab-separated-values text/vtt text/calendar text/x-c text/x-java-source text/x-python application/x-shellscript application/javascript application/json application/manifest+json application/ld+json application/yaml application/wasm application/xml text/xml application/xhtml+xml application/xslt+xml application/rss+xml application/atom+xml application/rdf+xml image/svg+xml image/bmp image/vnd.microsoft.icon image/x-icon font/ttf font/otf font/collection application/x-font-ttf application/vnd.ms-fontobject application/vnd.apple.mpegurl audio/x-mpegurl video/vnd.mpegurl;
   charset utf-8;
   charset_types text/plain text/css text/javascript text/markdown text/csv text/tab-separated-values text/vtt text/x-c text/x-java-source text/x-python application/x-shellscript;
   default_type application/octet-stream;
   gzip on;
-  gzip_comp_level 6;
+  gzip_comp_level 4;
   gzip_types text/plain text/css text/javascript text/markdown text/csv text/tab-separated-values text/vtt text/calendar text/x-c text/x-java-source text/x-python application/x-shellscript application/javascript application/json application/manifest+json application/ld+json application/yaml application/wasm application/xml text/xml application/xhtml+xml application/xslt+xml application/rss+xml application/atom+xml application/rdf+xml image/svg+xml image/bmp image/vnd.microsoft.icon image/x-icon font/ttf font/otf font/collection application/x-font-ttf application/vnd.ms-fontobject application/vnd.apple.mpegurl audio/x-mpegurl video/vnd.mpegurl;
   gzip_vary on;
   http2 on;

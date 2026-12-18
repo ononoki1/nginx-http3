@@ -20,13 +20,13 @@ CFLAGS="-fPIC -O2" ./configure --zlib-compat --static --prefix=$module_dir/zlib-
 make -j$(nproc)
 make install
 cd ..
+git clone --depth 1 https://github.com/tokers/zstd-nginx-module
 git clone --depth 1 --recursive https://github.com/google/ngx_brotli
 mkdir -p ngx_brotli/deps/brotli/out
 cd ngx_brotli/deps/brotli/out
 cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=installed ..
 cmake --build . --config Release --target brotlienc
 cd ../../../..
-git clone --depth 1 https://github.com/tokers/zstd-nginx-module
 git clone --depth 1 https://github.com/leev/ngx_http_geoip2_module
 git clone --depth 1 https://github.com/openresty/headers-more-nginx-module
 cd ..
@@ -34,7 +34,7 @@ sed -i "s|^export DEB_CFLAGS_MAINT_APPEND=.*|& -march=x86-64-v3 -O2 -Wno-error|"
 sed -i "s|^export DEB_LDFLAGS_MAINT_APPEND=.*|export DEB_LDFLAGS_MAINT_APPEND=-Wl,--as-needed|" rules
 sed -i "s|--with-cc-opt=\"\$(CFLAGS)\"|--with-cc-opt=\"-I$module_dir/zlib-ng-install/include \$(CFLAGS)\"|g" rules
 sed -i "s|--with-ld-opt=\"\$(LDFLAGS)\"|--with-ld-opt=\"-L$module_dir/zlib-ng-install/lib \$(LDFLAGS) -Wl,--push-state,--no-as-needed -lbrotlienc -lbrotlidec -lzstd -Wl,--pop-state\"|g" rules
-sed -i "s|--user=nginx --group=nginx|--user=www-data --group=www-data --with-openssl=\$(CURDIR)/debian/modules/openssl --with-openssl-opt=\"enable-brotli enable-ec_nistp_64_gcc_128 enable-ktls enable-zlib enable-zstd no-module no-tests -fPIC -march=x86-64-v3 -O2 --with-zlib-include=$module_dir/include --with-zlib-lib=$module_dir/lib\" --add-module=\$(CURDIR)/debian/modules/ngx_brotli --add-module=\$(CURDIR)/debian/modules/zstd-nginx-module --add-module=\$(CURDIR)/debian/modules/ngx_http_geoip2_module --add-module=\$(CURDIR)/debian/modules/headers-more-nginx-module|g" rules
+sed -i "s|--user=nginx --group=nginx|--user=www-data --group=www-data --with-openssl=\$(CURDIR)/debian/modules/openssl --with-openssl-opt=\"enable-brotli enable-ec_nistp_64_gcc_128 enable-ktls enable-zlib enable-zstd no-module no-tests -fPIC -march=x86-64-v3 -O2 --with-zlib-include=$module_dir/include --with-zlib-lib=$module_dir/lib\" --add-module=\$(CURDIR)/debian/modules/zstd-nginx-module --add-module=\$(CURDIR)/debian/modules/ngx_brotli --add-module=\$(CURDIR)/debian/modules/ngx_http_geoip2_module --add-module=\$(CURDIR)/debian/modules/headers-more-nginx-module|g" rules
 cd ..
 DEB_BUILD_OPTIONS="parallel=$(nproc)" dpkg-buildpackage -b
 cd ..
